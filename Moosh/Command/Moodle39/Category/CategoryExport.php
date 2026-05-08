@@ -79,6 +79,14 @@ class CategoryExport extends MooshCommand
             }
 
             if(isset($category->id)) {
+                if (isset($category->description) && !empty($category->description)) {
+                    $desc = str_replace(
+                        array("&", "<", ">", '"', "'"),
+                        array("&amp;", "&lt;", "&gt;", "&quot;", "&apos;"),
+                        $category->description
+                    );
+                    echo "description='$desc' descriptionformat='{$category->descriptionformat}' ";
+                }
                 $name = str_replace(
                     array("&", "<", ">", '"', "'"),
                     array("&amp;", "&lt;", "&gt;", "&quot;", "&apos;"),

@@ -80,7 +80,11 @@ class CategoryImport extends MooshCommand
             $category->name = $attrs['NAME'];
             if(isset($attrs['IDNUMBER'])) {
                 $category->idnumber = $attrs['IDNUMBER'];
-            }            
+            }
+            if(isset($attrs['DESCRIPTION'])) {
+                $category->description = $attrs['DESCRIPTION'];
+                $category->descriptionformat = $attrs['DESCRIPTIONFORMAT'] ?? 0;
+            }
             $category->parent = $current;
 
             $newcat = $this->create_category($category);
